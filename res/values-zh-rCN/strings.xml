@@ -340,4 +340,7 @@
         <item quantity="other">已排除 %d 个应用</item>
     </plurals>
 
+    <string name="uwu_window_effects_title">窗口效果</string>
+    <string name="uwu_force_window_blur_title">强制窗口模糊</string>
+    <string name="uwu_force_window_blur_summary">开启后，窗口模糊在省电模式和系统温控触发时保持可用；关闭后恢复系统自动控制。应用仍需请求模糊，系统禁用模糊和隧道模式仍生效。</string>
 </resources>

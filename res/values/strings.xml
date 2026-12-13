@@ -347,4 +347,7 @@
         <item quantity="other">%d excluded apps</item>
     </plurals>
 
+    <string name="uwu_window_effects_title">Window effects</string>
+    <string name="uwu_force_window_blur_title">Force window blur</string>
+    <string name="uwu_force_window_blur_summary">Keeps window blur available during Battery Saver and system thermal throttling. Turn off to restore automatic control. Apps must still request blur; system-wide blur disabling and tunnel mode still take precedence.</string>
 </resources>

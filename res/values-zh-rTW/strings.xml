@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uwu_window_effects_title">視窗效果</string>
+    <string name="uwu_force_window_blur_title">強制視窗模糊</string>
+    <string name="uwu_force_window_blur_summary">開啟後，視窗模糊在省電模式和系統溫控觸發時保持可用；關閉後恢復系統自動控制。應用程式仍需請求模糊，系統停用模糊和通道模式仍然有效。</string>
+</resources>

@@ -76,14 +76,23 @@ private fun InterfaceSettingsScreen(onNavigateUp: () -> Unit) {
     var qsStyleCircular by remember(context) {
         mutableStateOf(QSStyleSecureSettings.isCircular(context))
     }
+    val forceBlurKey = "uwu_force_window_blur"
+    fun readForceBlur(): Boolean {
+        return Settings.Global.getInt(resolver, forceBlurKey, 0) == 1
+    }
+    var forceWindowBlur by remember(context) { mutableStateOf(readForceBlur()) }
     DisposableEffect(context) {
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) {
                 qsStyleCircular = QSStyleSecureSettings.isCircular(context)
+                forceWindowBlur = readForceBlur()
             }
         }
         resolver.registerContentObserver(
             Settings.Secure.getUriFor(Settings.Secure.UWU_QS_STYLE), false, observer,
+        )
+        resolver.registerContentObserver(
+            Settings.Global.getUriFor(forceBlurKey), false, observer,
         )
         observer.onChange(false)
         onDispose { resolver.unregisterContentObserver(observer) }
@@ -102,6 +111,19 @@ private fun InterfaceSettingsScreen(onNavigateUp: () -> Unit) {
         showBackButton = true,
         onNavigateUp = onNavigateUp,
     ) {
+        SettingsSection(title = stringResource(R.string.uwu_window_effects_title)) {
+            item {
+                SwitchPreferenceRow(
+                    title = stringResource(R.string.uwu_force_window_blur_title),
+                    summary = stringResource(R.string.uwu_force_window_blur_summary),
+                    checked = forceWindowBlur,
+                    onCheckedChange = { enabled ->
+                        Settings.Global.putInt(resolver, forceBlurKey, if (enabled) 1 else 0)
+                        forceWindowBlur = enabled
+                    },
+                )
+            }
+        }
         SettingsSection(title = stringResource(R.string.interface_settings_category_qs)) {
             item {
                 SwitchPreferenceRow(
